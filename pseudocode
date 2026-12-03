@@ -1,0 +1,153 @@
+pseudocode : 
+
+DEKLARASI
+  judul[10]        : ARRAY OF STRING
+  penulis[10]      : ARRAY OF STRING
+  dipinjam[10]     : ARRAY OF BOOLEAN
+  ada[10]          : ARRAY OF BOOLEAN
+  pilihan, no, i   : INTEGER
+  jumlah           : INTEGER
+  penuh            : BOOLEAN
+
+FUNGSI cekNomor(no : INTEGER) : BOOLEAN
+  IF no < 1 OR no > 10 OR ada[no - 1] == FALSE THEN
+    TAMPILKAN "Error: buku tidak ditemukan!"
+    KEMBALIKAN FALSE
+  ELSE
+    KEMBALIKAN TRUE
+  ENDIF
+AKHIR FUNGSI
+
+PROSEDUR tampilMenu()
+  TAMPILKAN "=== E-PERPUS ==="
+  TAMPILKAN "1. Tambah data buku"
+  TAMPILKAN "2. Tampilkan data buku"
+  TAMPILKAN "3. Ubah data buku"
+  TAMPILKAN "4. Hapus data buku"
+  TAMPILKAN "5. Peminjaman buku"
+  TAMPILKAN "6. Pengembalian buku"
+  TAMPILKAN "0. Keluar"
+  TAMPILKAN "Pilih menu: "
+AKHIR PROSEDUR
+
+PROSEDUR tambahBuku()
+  penuh <- TRUE
+  FOR i <- 0 TO 9 DO
+    IF ada[i] == FALSE THEN
+      TAMPILKAN "Judul buku (tanpa spasi, pakai _): "
+      BACA judul[i]
+      TAMPILKAN "Penulis (tanpa spasi, pakai _)   : "
+      BACA penulis[i]
+      dipinjam[i] <- FALSE
+      ada[i] <- TRUE
+      TAMPILKAN "Buku berhasil ditambahkan."
+      penuh <- FALSE
+      HENTIKAN PERULANGAN
+    ENDIF
+  ENDFOR
+  IF penuh == TRUE THEN
+    TAMPILKAN "Kapasitas penuh!"
+  ENDIF
+AKHIR PROSEDUR
+
+PROSEDUR tampilkanBuku()
+  jumlah <- 0
+  TAMPILKAN "No | Judul | Penulis | Status"
+  FOR i <- 0 TO 9 DO
+    IF ada[i] == FALSE THEN
+      LANJUT KE ITERASI BERIKUTNYA
+    ENDIF
+    IF dipinjam[i] == TRUE THEN
+      TAMPILKAN (i + 1), " | ", judul[i], " | ", penulis[i], " | Dipinjam"
+    ELSE
+      TAMPILKAN (i + 1), " | ", judul[i], " | ", penulis[i], " | Tersedia"
+    ENDIF
+    jumlah <- jumlah + 1
+  ENDFOR
+  IF jumlah == 0 THEN
+    TAMPILKAN "Belum ada data buku."
+  ENDIF
+AKHIR PROSEDUR
+
+PROSEDUR ubahBuku()
+  TAMPILKAN "Nomor buku yang diubah: "
+  BACA no
+  IF cekNomor(no) == TRUE THEN
+    TAMPILKAN "Judul baru   : "
+    BACA judul[no - 1]
+    TAMPILKAN "Penulis baru : "
+    BACA penulis[no - 1]
+    TAMPILKAN "Data buku berhasil diubah."
+  ENDIF
+AKHIR PROSEDUR
+
+PROSEDUR hapusBuku()
+  TAMPILKAN "Nomor buku yang dihapus: "
+  BACA no
+  IF cekNomor(no) == TRUE THEN
+    IF dipinjam[no - 1] == TRUE THEN
+      TAMPILKAN "Peringatan: buku sedang Dipinjam, kembalikan dulu!"
+    ELSE
+      ada[no - 1] <- FALSE
+      TAMPILKAN "Buku berhasil dihapus."
+    ENDIF
+  ENDIF
+AKHIR PROSEDUR
+
+PROSEDUR pinjamBuku()
+  TAMPILKAN "Nomor buku yang dipinjam: "
+  BACA no
+  IF cekNomor(no) == TRUE THEN
+    IF dipinjam[no - 1] == TRUE THEN
+      TAMPILKAN "Buku tidak dapat dipinjam (sedang Dipinjam)."
+    ELSE
+      dipinjam[no - 1] <- TRUE
+      TAMPILKAN "Peminjaman berhasil."
+    ENDIF
+  ENDIF
+AKHIR PROSEDUR
+
+PROSEDUR kembalikanBuku()
+  TAMPILKAN "Nomor buku yang dikembalikan: "
+  BACA no
+  IF cekNomor(no) == TRUE THEN
+    IF dipinjam[no - 1] == FALSE THEN
+      TAMPILKAN "Buku tidak sedang dipinjam."
+    ELSE
+      dipinjam[no - 1] <- FALSE
+      TAMPILKAN "Pengembalian berhasil."
+    ENDIF
+  ENDIF
+AKHIR PROSEDUR
+
+ALGORITMA UTAMA
+  FOR i <- 0 TO 9 DO
+    ada[i] <- FALSE
+    dipinjam[i] <- FALSE
+  ENDFOR
+
+  ULANGI
+    PANGGIL tampilMenu()
+    BACA pilihan
+    WHILE pilihan < 0 OR pilihan > 6 DO
+      TAMPILKAN "Pilihan tidak valid! Masukkan angka 0 - 6: "
+      BACA pilihan
+    ENDWHILE
+
+    IF pilihan == 1 THEN
+      PANGGIL tambahBuku()
+    ELSE IF pilihan == 2 THEN
+      PANGGIL tampilkanBuku()
+    ELSE IF pilihan == 3 THEN
+      PANGGIL ubahBuku()
+    ELSE IF pilihan == 4 THEN
+      PANGGIL hapusBuku()
+    ELSE IF pilihan == 5 THEN
+      PANGGIL pinjamBuku()
+    ELSE IF pilihan == 6 THEN
+      PANGGIL kembalikanBuku()
+    ELSE IF pilihan == 0 THEN
+      TAMPILKAN "Terima kasih."
+    ENDIF
+  SELAMA pilihan != 0
+AKHIR PROGRAM
