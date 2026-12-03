@@ -1,5 +1,5 @@
 ALGORITMA E PERPUS : 
-1.	Mulai program.
+1.	Mulai program. 
 2.	Siapkan tempat penyimpanan untuk maksimal 10 buku yang terdiri dari daftar judul, nama penulis, status peminjaman, dan penanda apakah slot terisi atau kosong, beserta beberapa variabel bantu untuk mencatat pilihan menu, jumlah buku, status penuh, dan nomor buku.
 3.	Kosongkan seluruh 10 slot buku di awal dengan menandai bahwa belum ada buku yang tersimpan dan tidak ada buku yang sedang dipinjam.
 4.	Tampilkan daftar menu utama ke layar (mulai dari menu 1 sampai 6, serta 0 untuk keluar) lalu minta pengguna memasukkan angka pilihannya.
